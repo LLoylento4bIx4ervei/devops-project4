@@ -1,1 +1,11 @@
 minikube-linux-amd64
+
+#Helm
+*.tgz
+charts/
+
+#Kubernetes
+*.kubeconfig
+
+#OS
+.DS_Store

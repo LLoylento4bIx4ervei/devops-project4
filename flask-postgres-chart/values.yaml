@@ -1,0 +1,36 @@
+flask:
+  replicaCount: 1
+  image:
+    repository: flask-app
+    tag: latest
+    pullPolicy: Never
+  containerPort: 5000
+  service:
+    type: NodePort
+    port: 5000
+    nodePort: 30080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+postgres:
+  image:
+    repository: postgres
+    tag: "15-alpine"
+    pullPolicy: IfNotPresent
+  port: 5432
+  service:
+    name: db
+    type: ClusterIP
+    port: 5432
+  storage:
+    size: 1Gi
+  credentials:
+    user: flaskuser
+    password: supersecretpassword
+    db: flaskdb
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi      
